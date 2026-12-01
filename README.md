@@ -1,57 +1,89 @@
 # DataVision — AI-Powered Dashboard Builder
 
-DataVision is a web application that lets you upload CSV, Excel, or JSON datasets and instantly generates an interactive, dark-blue-themed analytics dashboard. An AI engine analyzes your data's schema and automatically creates KPI cards, bar charts, line charts, pie charts, area charts, scatter plots, and a data table — all editable, rearrangeable, and exportable.
+DataVision is a web application that turns raw data files into polished, interactive analytics dashboards in seconds. Upload a **CSV, Excel, or JSON** file and the built-in analysis engine profiles every column, computes statistics, detects data quality issues, and automatically generates KPI cards, charts, and written insights — all presented in a dark-blue themed workspace that you can edit, filter, rearrange, and export.
+
+Everything runs entirely in your browser. No data is ever sent to a server, and no account is required.
 
 ---
 
-## Features
+## What the Website Can Do
 
-### Data Import
-- Upload **CSV**, **Excel (.xlsx, .xls)**, or **JSON** files
-- Multi-file upload with merge support — select multiple files and combine them into one dataset
-- Automatic schema detection: identifies numeric, categorical, and date columns
-- Full dataset preservation — no row limits, all data is kept for analysis
+### 1. Upload Data (Upload Page)
+- Drag-and-drop or browse to upload **CSV**, **Excel (.xlsx / .xls)**, or **JSON** files
+- **Streaming CSV parsing** — large files are read in chunks (~50K rows per chunk) with a live progress indicator, so the page never freezes
+- **Multi-file upload with merge** — select several files and combine them into a single dataset
+- Instant schema preview: column names, row count, and detected column types
+- Keeps a smart sample of up to **5,000 rows** for analysis (full row count is still reported) and a 50-row preview table
 
-### AI Dashboard Generation
-- Automatically generates **3 KPI cards** (sum, average, max, count) from numeric columns
-- Creates **6–7 charts** using different column combinations to avoid repetition:
-  - Bar chart (category vs numeric)
-  - Line chart (trend over time or by category)
-  - Pie/donut chart (share distribution)
-  - Area chart (trend visualization)
-  - Stacked bar chart (two metrics by category)
-  - Scatter plot (correlation between two numerics)
-- Includes a **data table** preview with the first 100 rows
-- Each chart uses a different color from a curated palette
+### 2. Automatic Analysis (The Analysis Engine)
+When a dataset is uploaded, a multi-stage analysis pipeline runs on it:
 
-### Dashboard Management
-- **Dashboard Gallery** — view all saved dashboards as cards with chart counts and creation dates
-- **Sidebar list** — recent dashboards with inline rename and delete buttons
-- Click any dashboard card to open it in the editor
-- Delete dashboards with confirmation prompts
+| Stage | What it does |
+|---|---|
+| Profile | Examines every column — type detection (numeric, categorical, date, boolean, ID, year, geographic), uniqueness, missing values |
+| Classify | Groups columns into *measures*, *dimensions*, *date columns*, and more |
+| Data Quality | Flags missing values, duplicates, and suspicious columns |
+| Statistics | Mean, median, standard deviation, min/max, quartiles for every numeric measure |
+| Correlations | Pearson correlation matrix between measures |
+| Distributions | Frequency breakdowns for categories, geography, and booleans |
+| Time Series | Auto-granularity (day/month/year) trend aggregation when dates exist |
+| Segments | Top-category aggregations (e.g., sales by region) |
 
-### Dashboard Editor
-- **Inline title editing** — click the dashboard title to rename it
-- **Chart editing** — click the pencil icon on any chart to change its type, axes, color theme, and display metrics
-- **Add charts** — insert new charts with the "Add" button
-- **Remove charts** — click the X icon on any chart
-- **Filter panel** — interactive slicers for categorical columns (checkbox dropdowns) and date range pickers
-- **Fullscreen mode** — expand the dashboard to fill the entire viewport
-- **Export** — download the dashboard as a PNG image or a multi-page PDF report
+For very large datasets, analysis runs on a uniform sample of up to **3,000 rows** to stay fast.
 
-### Template Gallery
-- Save any dashboard as a reusable template
-- Browse and apply templates to new datasets
-- Track template usage counts
+### 3. Auto-Generated Dashboards
+From the analysis, the app instantly builds a complete dashboard:
+- **KPI cards** — headline numbers like totals, averages, and record counts
+- **Bar charts** — category vs. numeric comparisons
+- **Line & area charts** — trends over time
+- **Pie / donut charts** — share distribution
+- **Stacked bar charts** — two metrics broken down by category
+- **Scatter plots** — correlation between two numeric columns
+- **Data table** — a preview of the actual rows
 
-### Design
-- Unified **dark blue color palette** across the entire app — no light/white sections
-- Glassmorphism effects with backdrop blur
-- Animated gradient orbs in the background
-- Smooth fade-in and slide-in transitions
-- Inter font family with JetBrains Mono for numeric data
-- Responsive layout with a fixed sidebar and scrolling content area
-- 8px spacing system with consistent border radii
+The chart selector rotates through different column combinations so charts don't repeat the same story, and each chart gets its own color from a curated palette.
+
+### 4. Written Insights & Recommendations
+Alongside the charts, the engine generates:
+- **Insights** — plain-language observations (strong correlations, outliers, dominant categories, geographic concentration, quality warnings)
+- **Recommendations** — suggested next steps based on the findings
+- **Analytical questions** — follow-up questions worth exploring with the data
+
+### 5. Dashboard Editor
+Open any dashboard to customize it:
+- **Inline title editing** — click the title to rename
+- **Edit any chart** — change its type, X/Y axes, metrics, and color theme
+- **Add / remove charts** — build the layout you want
+- **Drag-and-drop grid** — rearrange and resize widgets freely
+- **Filter panel (slicers)** — checkbox dropdowns for categorical columns plus a date-range picker; every chart recomputes live against the filtered data
+- **Fullscreen mode** — present the dashboard without distractions
+
+### 6. Export
+- **PNG** — a screenshot of the full dashboard
+- **PDF report** — a multi-page, dataset-specific report generated from the same analysis result: summary, data quality, statistics, correlations, all charts, insights, and recommendations. Sections that don't apply to your data are skipped automatically.
+
+### 7. Libraries for Your Work
+- **Dashboard Gallery** — all saved dashboards as cards, with chart counts and creation dates
+- **Dataset Gallery** — every uploaded dataset, ready to re-analyze
+- **Template Gallery** — save any dashboard as a reusable template, apply it to new datasets, and track usage counts
+- **Sidebar** — recent dashboards with inline rename and delete
+
+### 8. Design
+- Unified **dark blue palette** — no light sections anywhere
+- Glassmorphism cards with backdrop blur and animated gradient background orbs
+- Inter font with JetBrains Mono for numbers
+- Smooth fade/slide transitions, hover states, and 8px spacing system
+- Fully responsive from mobile to desktop
+
+---
+
+## How It Works (End-to-End Flow)
+
+1. **Upload** — Drop a file on the upload page. It's parsed in the browser (streamed if CSV), column types are detected, and a schema preview is shown.
+2. **Analyze** — The analysis engine profiles the data and computes statistics, correlations, distributions, and time series.
+3. **Generate** — KPI cards and charts are selected automatically from the analysis, plus written insights, recommendations, and suggested questions.
+4. **Edit & Filter** — Rearrange the grid, edit charts, add new ones, and slice the data with filters — everything recomputes instantly.
+5. **Export & Save** — Download a PNG or a multi-page PDF report. Dashboards, datasets, and templates are all saved automatically in your browser.
 
 ---
 
@@ -61,15 +93,15 @@ DataVision is a web application that lets you upload CSV, Excel, or JSON dataset
 |---|---|
 | Framework | React 19 with Vite 8 |
 | Routing | React Router 7 |
-| State Management | Zustand 5 (persisted to IndexedDB via idb-keyval) |
+| State Management | Zustand 5, persisted to IndexedDB via idb-keyval |
 | Charts | Recharts 3 |
-| Drag-and-Drop Grid | react-grid-layout 2 |
-| File Parsing | PapaParse (CSV), xlsx (Excel) |
+| Dashboard Grid | react-grid-layout 2 |
+| File Parsing | PapaParse (streaming CSV), xlsx (Excel) |
 | File Upload | react-dropzone 15 |
-| Icons | lucide-react |
 | Export | html2canvas (PNG), jsPDF (PDF) |
 | Animations | Framer Motion |
-| Date Handling | date-fns |
+| Icons | lucide-react |
+| Dates | date-fns |
 
 ---
 
@@ -77,86 +109,79 @@ DataVision is a web application that lets you upload CSV, Excel, or JSON dataset
 
 ```
 src/
-├── App.jsx                          # Route definitions
-├── index.css                        # Global styles, design tokens, animations
-├── main.jsx                         # Entry point
+├── App.jsx                        # Routes: /, /upload, /dashboard, /dashboards, /templates, /datasets
+├── main.jsx                       # Entry point
+├── index.css                      # Design tokens, global styles, animations
 ├── pages/
-│   ├── LandingPage.jsx              # Home / welcome screen
-│   ├── UploadPage.jsx               # File upload with schema preview
-│   ├── DashboardEditor.jsx          # Main dashboard editing canvas
-│   ├── DashboardGallery.jsx         # Grid of all saved dashboards
-│   ├── DatasetGallery.jsx           # List of uploaded datasets
-│   └── TemplateGallery.jsx          # Browse saved templates
+│   ├── LandingPage.jsx            # Welcome / home screen
+│   ├── UploadPage.jsx             # File upload + schema preview
+│   ├── DashboardEditor.jsx        # Main editing canvas
+│   ├── DashboardGallery.jsx       # All saved dashboards
+│   ├── DatasetGallery.jsx         # All uploaded datasets
+│   └── TemplateGallery.jsx        # Saved templates
+├── analysis/                      # The analysis engine (single source of truth)
+│   ├── engine.js                  # Full pipeline: data → profile → stats → KPIs → charts → insights
+│   ├── profiler.js                # Column profiling & role classification
+│   ├── dataQuality.js             # Quality checks (missing values, duplicates)
+│   ├── statistics.js              # Stats, correlations, aggregations, time series
+│   ├── kpiGenerator.js            # KPI card generation
+│   ├── chartSelector.js           # Picks the best charts for the data
+│   ├── insightGenerator.js        # Written insights
+│   └── recommendationGenerator.js # Recommendations + analytical questions
 ├── components/
 │   ├── layout/
-│   │   ├── AppShell.jsx             # Sidebar + header + content wrapper
-│   │   ├── Sidebar.jsx              # Navigation + dashboard list with rename/delete
-│   │   └── Header.jsx               # Page title, search, AI badge, new button
+│   │   ├── AppShell.jsx           # Sidebar + header + content wrapper
+│   │   ├── Sidebar.jsx            # Navigation + dashboard list
+│   │   └── Header.jsx             # Page title, search, actions
 │   ├── charts/
-│   │   └── ChartWidget.jsx          # Renders all chart types (bar, line, pie, KPI, etc.)
+│   │   └── ChartWidget.jsx        # Renders every chart type and KPI card
 │   └── dashboard/
-│       ├── DashboardGrid.jsx        # react-grid-layout wrapper
-│       ├── SlicerPanel.jsx          # Filter dropdowns + date range picker
-│       └── ChartEditorModal.jsx     # Inline chart configuration panel
+│       ├── DashboardGrid.jsx      # Drag-and-drop grid
+│       ├── SlicerPanel.jsx        # Filters + date range
+│       └── ChartEditorModal.jsx   # Chart configuration panel
+├── data/
+│   └── dataParser.js              # Streaming CSV / Excel / JSON parsing + merging
+├── report/
+│   └── reportGenerator.js         # Multi-page PDF report from the analysis result
 ├── store/
-│   └── store.js                     # Zustand stores (datasets, dashboards, templates)
+│   └── store.js                   # Zustand stores (datasets, dashboards, templates)
 └── utils/
-    ├── aiSuggester.js               # AI chart generation engine + palettes
-    ├── chartDataProcessor.js        # Data filtering, aggregation, date utilities
-    ├── dataParser.js                # CSV/Excel/JSON file parsing + schema detection
-    └── reportGenerator.js           # PDF report generation
+    ├── aiSuggester.js             # Legacy chart suggestion helpers + number formatting
+    ├── chartDataProcessor.js      # Live filtering & recomputation of chart data
+    ├── dataParser.js              # Column type detection helpers
+    └── reportGenerator.js         # Earlier report generator
 ```
 
 ---
 
 ## Getting Started
 
-### Install dependencies
-
 ```bash
+# Install dependencies
 npm install
-```
 
-### Run the dev server
-
-```bash
+# Start the dev server
 npm run dev
-```
 
-### Build for production
-
-```bash
+# Build for production
 npm run build
-```
 
-### Preview the production build
-
-```bash
+# Preview the production build
 npm run preview
 ```
 
----
-
-## How It Works
-
-1. **Upload** — Drop a CSV, Excel, or JSON file on the upload page. The parser detects column types (numeric, category, date) and shows a summary of your data shape.
-
-2. **AI Generation** — The `aiSuggester` engine examines the schema and generates a full dashboard: 3 KPI cards from the first numeric columns, then bar/line/pie/area/stacked-bar/scatter charts using a column rotation system so each chart visualizes different data. A data table is appended at the end.
-
-3. **Edit** — Open any dashboard to rename it, edit individual charts (change type, axes, colors, displayed metrics), add new charts, remove unwanted ones, and rearrange via drag-and-drop. Filter the data with the slicer panel or date range picker.
-
-4. **Export** — Download the dashboard as a PNG screenshot or generate a multi-page PDF report with all charts and a data summary.
-
-5. **Manage** — All dashboards are listed in the Dashboard Gallery and the sidebar. Rename or delete from either place. Save any dashboard as a template for future reuse.
+No environment variables, API keys, or backend setup are needed — the app is fully self-contained.
 
 ---
 
-## Data Storage
+## Data Storage & Privacy
 
-Data is stored locally in the browser using **IndexedDB** (via idb-keyval) through Zustand's persist middleware. Three stores are used:
+All data lives in **your browser's IndexedDB** via Zustand's persist middleware, across three stores:
 
-- **`ai-dashboard-data`** — uploaded datasets (full row data + schema)
-- **`ai-dashboard-boards`** — saved dashboards (charts, layout, filters, titles)
-- **`ai-dashboard-templates`** — reusable templates
+| Store | Contents |
+|---|---|
+| `ai-dashboard-data` | Uploaded datasets (schema, sample of up to 5,000 rows, 50-row preview, analysis results) |
+| `ai-dashboard-boards` | Saved dashboards (charts, layout, filters, analysis snapshot) |
+| `ai-dashboard-templates` | Reusable dashboard templates |
 
-No data is sent to any server — everything runs client-side.
+Nothing leaves your machine — there is no server, no account, and no tracking of your data. Clearing your browser storage removes saved datasets and dashboards.
